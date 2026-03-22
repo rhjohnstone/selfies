@@ -1,4 +1,8 @@
+import re
 from typing import Iterable, Iterator, Set
+
+SELFIES_PATTERN_STR = r"^\[[^\[\]]+\](?:\.?\[[^\[\]]+\])*$"
+SELFIES_PATTERN = re.compile(SELFIES_PATTERN_STR)
 
 
 def len_selfies(selfies: str) -> int:
@@ -70,3 +74,39 @@ def get_alphabet_from_selfies(selfies_iter: Iterable[str]) -> Set[str]:
             alphabet.add(symbol)
     alphabet.discard(".")
     return alphabet
+
+
+def is_valid_selfies(selfies: str) -> bool:
+    """Checks if a string conforms to the SELFIES format.
+
+    A valid SELFIES string starts and ends with a '[x]' substring, where x is
+    not empty and does not contain '[' or ']'. It does not contain multiple
+    consecutive dots ('.').
+
+    :param selfies: a SELFIES string.
+    :return: the boolean validity of the SELFIES string.
+
+    :Example:
+
+    >>> import selfies as sf
+    >>> sf.is_valid_selfies("[C][=C][F].[C]")
+    True
+    """
+
+    return SELFIES_PATTERN.fullmatch(selfies) is not None
+
+
+def validate_selfies(selfies: str) -> None:
+    """Checks if a string conforms to the SELFIES format.
+
+    :param selfies: a SELFIES string.
+    :raise ValueError: string does not conform to the SELFIES format.
+
+    :Example:
+
+    >>> import selfies as sf
+    >>> sf.validate_selfies("[C][=C][F].[C]")
+    """
+
+    if not is_valid_selfies(selfies):
+        raise ValueError("Invalid SELFIES string")

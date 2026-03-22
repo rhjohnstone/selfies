@@ -68,6 +68,20 @@ def dataset_flat_hots(dataset):
     return flat_hots
 
 
+@pytest.fixture()
+def valid_selfies():
+    return [
+        ("[C][O][C]", True),
+        ("[C].[C]", True),
+        ("[C]..[C]", False),
+        (".[C][O][C]", False),
+        ("[C][O][C].", False),
+        ("[C][O][C][", False),
+        ("[[C][O][C]", False),
+        ("", False),
+    ]
+
+
 def test_len_selfies(dataset):
     for entry in dataset[0]:
         assert sf.len_selfies(entry.selfies) == len(entry.symbols)
@@ -121,3 +135,10 @@ def test_selfies_to_flat_hot(dataset, dataset_flat_hots):
     # recover original selfies
     recovered = sf.batch_flat_hot_to_selfies(flat_hots, vocab_itos)
     assert batch == [s.replace("[nop]", "") for s in recovered]
+
+
+def test_valid_selfies(valid_selfies):
+    assert all(
+        sf.is_valid_selfies(selfies) == is_valid
+        for selfies, is_valid in valid_selfies
+    )

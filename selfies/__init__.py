@@ -37,6 +37,7 @@ __all__ = [
     "len_selfies",
     "split_selfies",
     "get_alphabet_from_selfies",
+    "is_valid_selfies",
     "selfies_to_encoding",
     "batch_selfies_to_flat_hot",
     "encoding_to_selfies",
@@ -63,5 +64,6 @@ from .utils.encoding_utils import (
 from .utils.selfies_utils import (
     get_alphabet_from_selfies,
     len_selfies,
-    split_selfies
+    split_selfies,
+    is_valid_selfies
 )
